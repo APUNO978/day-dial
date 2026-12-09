@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Day Dial</title>
@@ -19,8 +19,12 @@
 :root{--bg:#000;--card:#1C1C1E;--card2:#2C2C2E;--ink:#fff;--ink2:rgba(235,235,245,.6);--ink3:rgba(235,235,245,.3);--sep:rgba(84,84,88,.55);--fill:rgba(118,118,128,.24);--fill2:rgba(118,118,128,.16);--glass:rgba(30,30,34,.55);--edge:rgba(255,255,255,.12);--spec:rgba(255,255,255,.22);--sh:rgba(0,0,0,.6);--acc:#0A84FF;--red:#FF453A;--green:#30D158;--orange:#FF9F0A;--hand:#FF453A;color-scheme:dark}
 :root[data-theme=light]{--bg:#F2F2F7;--card:#fff;--card2:#fff;--ink:#000;--ink2:rgba(60,60,67,.6);--ink3:rgba(60,60,67,.3);--sep:rgba(60,60,67,.2);--fill:rgba(120,120,128,.16);--fill2:rgba(120,120,128,.1);--glass:rgba(255,255,255,.62);--edge:rgba(0,0,0,.06);--spec:rgba(255,255,255,.95);--sh:rgba(30,30,70,.14);--acc:#007AFF;--red:#FF3B30;--green:#34C759;--orange:#FF9500;--hand:#FF3B30;color-scheme:light}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
-html{background:var(--bg)}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.35 -apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-.022em;-webkit-font-smoothing:antialiased;overflow-x:clip;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+html{background:var(--bg);height:100%;overflow:hidden;overscroll-behavior:none}
+#sc{position:fixed;inset:0;height:100%;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain}
+@supports (height:100dvh){#sc{height:100dvh}}
+body.kb .tabbar,body.kb .fab{opacity:0;pointer-events:none}
+.tabbar,.fab{transition:opacity .2s}
+body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font:17px/1.35 -apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-.022em;-webkit-font-smoothing:antialiased;overflow-x:clip;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 input,textarea,select{-webkit-user-select:text;user-select:text}
 button{appearance:none;border:0;background:none;color:inherit;font:inherit;letter-spacing:inherit;cursor:pointer;transition:transform .4s cubic-bezier(.3,1.6,.5,1),background .2s,color .2s,opacity .2s}
 button:active{transform:scale(.96)}
@@ -52,7 +56,7 @@ body[data-tab=today] #vToday,body[data-tab=cal] #vCal,body[data-tab=insights] #v
 </style>
 <header class="nav" id="nav"><div class="navin"><div class="navl" id="navL"></div><div class="navt" id="navT">Today</div><div class="navr" id="navR"></div></div></header>
 
-<main class="wrap">
+<div id="sc"><main class="wrap">
 <section class="view" id="vToday" aria-label="Today">
 <style>
 .week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;margin-top:12px}
@@ -295,7 +299,7 @@ body[data-tab=today] #vToday,body[data-tab=cal] #vCal,body[data-tab=insights] #v
   <p class="gf">To bring in Google Calendar: on a computer open Google Calendar › Settings › Import &amp; export › Export, unzip the file, then import the .ics here. Events from the last week up to four months ahead go into your Calendar tab, not your schedule. Your plans are saved in this browser on this device. Copy a backup to move them.</p>
   <p class="gf keys">Keyboard: N new · T now · [ ] previous / next day · 1–4 tabs · ←→ move selected · Shift ←→ resize · L running late · Delete remove · ⌘Z undo · Esc close</p>
 </section>
-</main>
+</main></div>
 
 <style>
 .tabbar{position:fixed;left:max(14px,env(safe-area-inset-left));bottom:calc(env(safe-area-inset-bottom) + 14px);right:calc(max(14px,env(safe-area-inset-right)) + 70px);max-width:420px;height:62px;border-radius:31px;padding:4px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));z-index:7}
@@ -306,7 +310,7 @@ body[data-tab=today] #vToday,body[data-tab=cal] #vCal,body[data-tab=insights] #v
 .tabbar button[aria-selected=true]{color:var(--acc)}
 .fab{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:calc(env(safe-area-inset-bottom) + 14px);width:62px;height:62px;border-radius:31px;display:grid;place-items:center;z-index:7;color:var(--acc)}
 .fab svg{width:26px;height:26px;stroke-width:2.4}
-.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 90px);transform:translate(-50%,0);display:flex;align-items:center;gap:10px;padding:6px 6px 6px 16px;min-height:44px;border-radius:22px;font-size:15px;white-space:nowrap;z-index:11;transition:opacity .4s,transform .5s cubic-bezier(.3,1.4,.5,1);max-width:calc(100% - 32px)}
+.toast{position:fixed;left:50%;bottom:calc(var(--kb,0px) + env(safe-area-inset-bottom) + 90px);transform:translate(-50%,0);display:flex;align-items:center;gap:10px;padding:6px 6px 6px 16px;min-height:44px;border-radius:22px;font-size:15px;white-space:nowrap;z-index:11;transition:opacity .4s,transform .5s cubic-bezier(.3,1.4,.5,1);max-width:calc(100% - 32px)}
 .toast span{overflow:hidden;text-overflow:ellipsis;padding-right:10px}
 .toast.out{opacity:0;transform:translate(-50%,12px);pointer-events:none}
 .toast button{height:32px;padding:0 14px;border-radius:16px;background:var(--fill);color:var(--acc);font-weight:600;font-size:15px}
@@ -333,7 +337,7 @@ body[data-tab=today] #vToday,body[data-tab=cal] #vCal,body[data-tab=insights] #v
 <style>
 .scrim{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;z-index:9}
 .scrim.on{pointer-events:auto}
-.sheet{position:fixed;left:8px;right:8px;margin-inline:auto;max-width:520px;bottom:calc(env(safe-area-inset-bottom) + 8px);max-height:calc(100% - env(safe-area-inset-top) - 40px);overflow-y:auto;overscroll-behavior:contain;border-radius:38px;padding:0 16px 18px;z-index:10;visibility:hidden;will-change:transform;background:var(--glass)}
+.sheet{position:fixed;left:8px;right:8px;margin-inline:auto;max-width:520px;bottom:calc(var(--kb,0px) + max(8px,env(safe-area-inset-bottom)));max-height:calc(100% - var(--kb,0px) - env(safe-area-inset-top) - 40px);overflow-y:auto;overscroll-behavior:contain;border-radius:38px;padding:0 16px 18px;z-index:10;visibility:hidden;will-change:transform;background:var(--glass)}
 :root[data-theme=dark] .sheet{background:rgba(28,28,30,.82)}
 :root[data-theme=light] .sheet{background:rgba(242,242,247,.9)}
 .grab{position:sticky;top:0;z-index:2;padding:6px 0 8px;cursor:grab;touch-action:none;background:inherit;margin:0 -16px;padding-inline:14px;-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
@@ -550,7 +554,7 @@ output{font-variant-numeric:tabular-nums;color:var(--ink2);white-space:nowrap}
 </section>
 <script>
 {
-const $=s=>document.querySelector(s),root=document.documentElement;
+const $=s=>document.querySelector(s),root=document.documentElement,SC=document.getElementById('sc');
 const DAY=1440,SN=15,DS=240,K='daydial-v2';
 const wrap=m=>((m%DAY)+DAY)%DAY,cd=(a,b)=>wrap(b-a),sdiff=(a,b)=>{let d=wrap(b-a);return d>DAY/2?d-DAY:d};
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -1020,10 +1024,10 @@ cmm.addEventListener('click',e=>{const x=e.target.closest('[data-m]');if(!x||!cm
 const TABS=['today','cal','insights','settings'],TT={today:'Today',cal:'Calendar',insights:'Insights',settings:'Settings'},scrollPos={};
 let tab='today';
 function moveLens(){const i=TABS.indexOf(tab),tb=$('.tabbar');if(!tb)return;$('#lens').style.transform=`translateX(${i*100}%)`}
-function setTab(t){if(!TABS.includes(t))return;if(t===tab){window.scrollTo({top:0,behavior:'smooth'});return}scrollPos[tab]=scrollY;tab=t;document.body.dataset.tab=t;
+function setTab(t){if(!TABS.includes(t))return;if(t===tab){SC.scrollTo({top:0,behavior:'smooth'});return}scrollPos[tab]=SC.scrollTop;tab=t;document.body.dataset.tab=t;
   document.querySelectorAll('.tabbar [role=tab]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===t)));moveLens();closeAll(true);closeMenu();
   if(t==='cal')renderCal();if(t==='insights')renderIns();if(t==='settings')renderSettings();if(t==='today')requestAnimationFrame(resize);
-  window.scrollTo(0,scrollPos[t]||0);renderNav();tick(false);hap(4)}
+  SC.scrollTop=scrollPos[t]||0;renderNav();tick(false);hap(4)}
 document.querySelector('.tabbar').addEventListener('click',e=>{const x=e.target.closest('[role=tab]');if(x){initAudio();setTab(x.dataset.tab)}});
 const nav=$('#nav');
 function renderNav(){const L=$('#navL'),R=$('#navR');$('#navT').textContent=tab==='today'?dayTitle(viewKey):TT[tab];
@@ -1033,7 +1037,13 @@ function renderNav(){const L=$('#navL'),R=$('#navR');$('#navT').textContent=tab=
 nav.addEventListener('click',e=>{const x=e.target.closest('[data-n]');if(!x)return;initAudio();const n=x.dataset.n;
   if(n==='today')go(todayKey());else if(n==='day'){$('#dyT').textContent=dayTitle(viewKey);openSheet(dyS,true)}
   else if(n==='ctoday'){calKey=todayKey();calMonth=null;renderCal();tick(true)}else if(n==='wprev'||n==='wnext')shiftMonth(n==='wnext'?1:-1)});
-addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>36),{passive:true});
+SC.addEventListener('scroll',()=>nav.classList.toggle('solid',SC.scrollTop>36),{passive:true});
+/* keyboard & browser toolbars: keep sheets above the keyboard, and undo iOS 26's stuck viewport after it closes */
+const VV=window.visualViewport;let kbT=0;
+function vvSync(){if(!VV)return;const kb=Math.max(0,Math.round(innerHeight-VV.height-VV.offsetTop));root.style.setProperty('--kb',(kb>60?kb:0)+'px');document.body.classList.toggle('kb',kb>60)}
+if(VV){VV.addEventListener('resize',vvSync);VV.addEventListener('scroll',vvSync)}
+document.addEventListener('focusout',()=>{clearTimeout(kbT);kbT=setTimeout(()=>{if(!/INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName||'')){window.scrollTo(0,0);vvSync()}},120)});
+window.addEventListener('scroll',()=>{if(window.scrollY&&!document.body.classList.contains('kb'))window.scrollTo(0,0)},{passive:true});
 
 /* ---------- keyboard ---------- */
 addEventListener('keydown',e=>{const tg=e.target,typing=tg&&(tg.tagName==='INPUT'||tg.tagName==='TEXTAREA'||tg.tagName==='SELECT');
